@@ -17,7 +17,7 @@ In this exercise, you will create two BPMN processes:
 
 ### Supporting Files
 
-You have the scafolded project for this lab available in https://github.com/aletyx-labs/kie-10.0.0-lab-sub-reusable. The following POJO is privided for convenience
+You have the scafolded project for this lab available in https://github.com/aletyx-labs/kie-10.1.0-lab-sub-reusable. The following POJO is privided for convenience
 
 ### Document.java
 This class represents a Document with id, name and content as field. 
