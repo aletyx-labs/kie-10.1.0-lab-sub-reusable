@@ -251,7 +251,7 @@ First let's list all UserTask for our process:
 
 ```graphql
 {
-  UserTaskInstances(where: {processId: {equal: "contentApproval"}}) {
+  UserTaskInstances(where: {processId: {equal: "docReview"}}) {
     id
     name
     actualOwner
