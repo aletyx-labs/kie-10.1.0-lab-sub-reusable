@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:bpsim="http://www.bpsim.org/schemas/1.0" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:drools="http://www.jboss.org/drools" id="_Gwd_YLNcED6X1pWOZUPpcQ" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd http://www.jboss.org/drools drools.xsd http://www.bpsim.org/schemas/1.0 bpsim.xsd http://www.omg.org/spec/DD/20100524/DC DC.xsd http://www.omg.org/spec/DD/20100524/DI DI.xsd " exporter="jBPM Process Modeler" exporterVersion="2.0" targetNamespace="http://www.omg.org/bpmn20">
+<bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:bpsim="http://www.bpsim.org/schemas/1.0" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:drools="http://www.jboss.org/drools" id="_YRld8LQmED6r5oXATSWbtQ" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd http://www.jboss.org/drools drools.xsd http://www.bpsim.org/schemas/1.0 bpsim.xsd http://www.omg.org/spec/DD/20100524/DC DC.xsd http://www.omg.org/spec/DD/20100524/DI DI.xsd " exporter="jBPM Process Modeler" exporterVersion="2.0" targetNamespace="http://www.omg.org/bpmn20">
   <bpmn2:itemDefinition id="_documentItem" structureRef="ai.aletyx.kie.workshop.sub.reusable.Document"/>
   <bpmn2:itemDefinition id="_reviewItem" structureRef="String"/>
   <bpmn2:itemDefinition id="__90C55B1C-4F35-4BA5-9060-2A185F6C4609_documentInputXItem" structureRef="ai.aletyx.kie.workshop.sub.reusable.Document"/>
   <bpmn2:itemDefinition id="__90C55B1C-4F35-4BA5-9060-2A185F6C4609_isReadyToMoveInputXItem" structureRef="Boolean"/>
   <bpmn2:itemDefinition id="__90C55B1C-4F35-4BA5-9060-2A185F6C4609_reviewOutputXItem" structureRef="String"/>
-  <bpmn2:collaboration id="_568A182D-27B3-4293-B111-DA371CDDDE86" name="Default Collaboration">
-    <bpmn2:participant id="_88A2D50F-064C-42FE-A75E-87D14EF19BB8" name="Pool Participant" processRef="contentApproval"/>
+  <bpmn2:collaboration id="_5B02F2A0-3554-4890-B177-60A427AA9B11" name="Default Collaboration">
+    <bpmn2:participant id="_A1F4C161-47A0-4B68-AAC8-DE3FBAB458E7" name="Pool Participant" processRef="contentApproval"/>
   </bpmn2:collaboration>
   <bpmn2:process id="contentApproval" drools:packageName="com.example" drools:version="1.0" drools:adHoc="false" name="contentApproval" isExecutable="true" processType="Public">
     <bpmn2:extensionElements>
@@ -31,9 +31,6 @@
     </bpmn2:property>
     <bpmn2:sequenceFlow id="_A4491C2C-FF61-49DA-83FA-BD3C28122C1C" sourceRef="_3D4D478D-080D-4FD5-9463-16CEB3BDB328" targetRef="_67DB8E86-E29B-4B7F-B206-DEAEEDCA0323"/>
     <bpmn2:sequenceFlow id="_884A7A13-3197-4791-B43E-E8F68A418B30" sourceRef="_D7743B56-8CE4-47DC-A50E-11EB495EC2E8" targetRef="_17A81190-8CDE-49A6-9E69-73EEF9631851"/>
-    <bpmn2:sequenceFlow id="_7296F9E5-D474-4E98-A274-B86BABFA83F9" sourceRef="_680ECE30-6ED4-44D6-B4F9-0EE249EC2674" targetRef="_D7743B56-8CE4-47DC-A50E-11EB495EC2E8">
-      <bpmn2:conditionExpression xsi:type="bpmn2:tFormalExpression" language="http://www.java.com/java"><![CDATA[return "yes".equals(review);]]></bpmn2:conditionExpression>
-    </bpmn2:sequenceFlow>
     <bpmn2:sequenceFlow id="_D832F19D-A172-4716-AE91-20A69C9BFDC1" sourceRef="_680ECE30-6ED4-44D6-B4F9-0EE249EC2674" targetRef="_3D4D478D-080D-4FD5-9463-16CEB3BDB328">
       <bpmn2:extensionElements>
         <drools:metaData name="isAutoConnection.target">
@@ -41,6 +38,9 @@
         </drools:metaData>
       </bpmn2:extensionElements>
       <bpmn2:conditionExpression xsi:type="bpmn2:tFormalExpression" language="http://www.java.com/java"><![CDATA[return !"yes".equals(review);]]></bpmn2:conditionExpression>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="_7296F9E5-D474-4E98-A274-B86BABFA83F9" sourceRef="_680ECE30-6ED4-44D6-B4F9-0EE249EC2674" targetRef="_D7743B56-8CE4-47DC-A50E-11EB495EC2E8">
+      <bpmn2:conditionExpression xsi:type="bpmn2:tFormalExpression" language="http://www.java.com/java"><![CDATA[return "yes".equals(review);]]></bpmn2:conditionExpression>
     </bpmn2:sequenceFlow>
     <bpmn2:sequenceFlow id="_38E158AC-CF86-4FE2-B2EF-CD2260D7969A" sourceRef="_90C55B1C-4F35-4BA5-9060-2A185F6C4609" targetRef="_680ECE30-6ED4-44D6-B4F9-0EE249EC2674"/>
     <bpmn2:sequenceFlow id="_61F95F9E-130B-4D40-80EF-B11CBAF79679" sourceRef="_7EFF0AE2-633F-4BE5-A36F-A69D36372814" targetRef="_90C55B1C-4F35-4BA5-9060-2A185F6C4609"/>
@@ -75,8 +75,8 @@
     </bpmn2:scriptTask>
     <bpmn2:exclusiveGateway id="_680ECE30-6ED4-44D6-B4F9-0EE249EC2674" gatewayDirection="Diverging">
       <bpmn2:incoming>_38E158AC-CF86-4FE2-B2EF-CD2260D7969A</bpmn2:incoming>
-      <bpmn2:outgoing>_D832F19D-A172-4716-AE91-20A69C9BFDC1</bpmn2:outgoing>
       <bpmn2:outgoing>_7296F9E5-D474-4E98-A274-B86BABFA83F9</bpmn2:outgoing>
+      <bpmn2:outgoing>_D832F19D-A172-4716-AE91-20A69C9BFDC1</bpmn2:outgoing>
     </bpmn2:exclusiveGateway>
     <bpmn2:callActivity id="_90C55B1C-4F35-4BA5-9060-2A185F6C4609" drools:independent="false" drools:waitForCompletion="true" name="Review" calledElement="docReview">
       <bpmn2:extensionElements>
@@ -146,13 +146,13 @@
         <di:waypoint x="519" y="190.5"/>
         <di:waypoint x="598.5" y="190.5"/>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="edge_shape__680ECE30-6ED4-44D6-B4F9-0EE249EC2674_to_shape__3D4D478D-080D-4FD5-9463-16CEB3BDB328" bpmnElement="_D832F19D-A172-4716-AE91-20A69C9BFDC1">
-        <di:waypoint x="626.5" y="190.5"/>
-        <di:waypoint x="578" y="315"/>
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape__680ECE30-6ED4-44D6-B4F9-0EE249EC2674_to_shape__D7743B56-8CE4-47DC-A50E-11EB495EC2E8" bpmnElement="_7296F9E5-D474-4E98-A274-B86BABFA83F9">
         <di:waypoint x="654.5" y="190.5"/>
         <di:waypoint x="734.5" y="190.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape__680ECE30-6ED4-44D6-B4F9-0EE249EC2674_to_shape__3D4D478D-080D-4FD5-9463-16CEB3BDB328" bpmnElement="_D832F19D-A172-4716-AE91-20A69C9BFDC1">
+        <di:waypoint x="626.5" y="190.5"/>
+        <di:waypoint x="578" y="315"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge_shape__D7743B56-8CE4-47DC-A50E-11EB495EC2E8_to_shape__17A81190-8CDE-49A6-9E69-73EEF9631851" bpmnElement="_884A7A13-3197-4791-B43E-E8F68A418B30">
         <di:waypoint x="811.5" y="190.5"/>
@@ -239,7 +239,7 @@
         </bpsim:Scenario>
       </bpsim:BPSimData>
     </bpmn2:extensionElements>
-    <bpmn2:source>_Gwd_YLNcED6X1pWOZUPpcQ</bpmn2:source>
-    <bpmn2:target>_Gwd_YLNcED6X1pWOZUPpcQ</bpmn2:target>
+    <bpmn2:source>_YRld8LQmED6r5oXATSWbtQ</bpmn2:source>
+    <bpmn2:target>_YRld8LQmED6r5oXATSWbtQ</bpmn2:target>
   </bpmn2:relationship>
 </bpmn2:definitions>

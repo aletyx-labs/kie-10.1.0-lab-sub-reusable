@@ -25,6 +25,10 @@ public class MyService {
    @Named("contentApproval")
    Process<? extends Model> process;
 
+//    @Inject
+//    @Named("contentApproval_v2")
+//    Process<? extends Model> processv2;
+
    @GET
    public void startMyProcessCustomWay() {
         for (int i = 0; i < 2; i++) {
